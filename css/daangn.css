@@ -1063,6 +1063,17 @@
   border-color: #fff;
   color: #fff;
 }
+.dd-cta-band .dd-cta-band-open {
+  display: inline-block;
+  margin-top: 12px !important;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
 
 /* ── 접수 완료 ──────────────────────────────────────── */
 .dd-done-main {
@@ -2191,3 +2202,192 @@
   outline: none;
 }
 .dd-admin-userbox-row input:focus { border-color: var(--dd-orange); }
+
+/* ── 정식 오픈 안내 (2026-12-14) ───────────────────── */
+.dd-openbar {
+  background: linear-gradient(90deg, #fff1e6 0%, var(--dd-cream) 100%);
+  border-bottom: 1px solid var(--dd-orange-line);
+}
+.dd-openbar-in {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  font-size: 13px;
+  color: var(--dd-ink-2);
+}
+.dd-openbar-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--dd-orange);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.dd-openbar p {
+  flex: 1 1 320px;
+  line-height: 1.55;
+  font-weight: 700;
+  word-break: keep-all;
+}
+.dd-openbar b {
+  color: var(--dd-orange-dark);
+  font-weight: 900;
+}
+.dd-openbar-link {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--dd-orange-dark);
+  white-space: nowrap;
+}
+.dd-openbar-link:hover { color: var(--dd-orange); }
+
+.dd-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dd-openbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 111, 15, 0.16);
+  border: 1px solid rgba(255, 111, 15, 0.42);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.dd-openbadge b { color: #ffc39a; font-weight: 900; }
+.dd-openbadge-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff8a3d;
+  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.22);
+}
+.dd-hero-open {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 18px !important;
+  max-width: 34em;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.dd-hero-open span[aria-hidden] { line-height: 1.5; }
+.dd-hero-open b { color: #ffb27a; font-weight: 900; }
+
+.dd-open-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-bottom: 22px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid var(--dd-orange-line);
+  border-left: 5px solid var(--dd-orange);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(120, 66, 20, 0.07);
+}
+.dd-open-note-date {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: none;
+  padding-right: 24px;
+  border-right: 1px dashed var(--dd-orange-line);
+}
+.dd-open-note-date span {
+  color: var(--dd-orange-dark);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+.dd-open-note-date strong {
+  color: var(--dd-ink);
+  font-size: clamp(19px, 2.1vw, 23px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.dd-open-note-body { flex: 1 1 260px; }
+.dd-open-note-body p {
+  color: var(--dd-ink-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.dd-open-note-body .dd-open-note-sub {
+  margin-top: 6px !important;
+  color: var(--dd-muted);
+  font-size: 12.5px;
+}
+
+.dd-auth-open,
+.dd-my-open {
+  margin-top: 14px !important;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 11px 14px;
+  background: var(--dd-orange-soft);
+  border: 1px solid var(--dd-orange-line);
+  border-radius: 12px;
+  color: var(--dd-ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.dd-auth-open b,
+.dd-my-open b { color: var(--dd-orange-dark); font-weight: 900; }
+
+.dd-doc-open {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  background: var(--dd-orange-soft);
+  border: 1px solid var(--dd-orange-line);
+  border-radius: 12px;
+  color: var(--dd-ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.dd-doc-open b { color: var(--dd-orange-dark); font-weight: 900; }
+
+@media (max-width: 680px) {
+  .dd-openbar-in { padding-top: 10px; padding-bottom: 10px; font-size: 12.5px; gap: 7px 10px; }
+  .dd-openbar p { flex: 1 1 100%; }
+  .dd-openbar-link { margin-left: 0; }
+  .dd-openbadge { font-size: 11.5px; padding: 6px 12px; }
+  .dd-hero-open { font-size: 12px; }
+  .dd-open-note { padding: 16px 18px; gap: 12px; }
+  .dd-open-note-date {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    padding-right: 0;
+    border-right: 0;
+    border-bottom: 1px dashed var(--dd-orange-line);
+    padding-bottom: 8px;
+    width: 100%;
+  }
+  .dd-open-note-date strong { font-size: 18px; }
+}
