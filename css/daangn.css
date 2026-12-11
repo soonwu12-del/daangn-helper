@@ -2290,7 +2290,7 @@
   line-height: 1.65;
   word-break: keep-all;
 }
-.dd-hero-open span[aria-hidden] { line-height: 1.5; }
+.dd-open-ico { flex: none; margin-top: 2px; opacity: 0.85; }
 .dd-hero-open b { color: #ffb27a; font-weight: 900; }
 
 .dd-open-note {
