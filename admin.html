@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
-  <link rel="stylesheet" href="css/daangn.css?v=7">
+  <link rel="stylesheet" href="css/daangn.css?v=8">
 </head>
 <body class="dd-page dd-admin-page">
 
@@ -94,6 +94,15 @@
           </div>
         </section>
       </div>
+
+      <details class="dd-admin-userbox" id="ddAdminUserBox">
+        <summary>회원 계정 정리 (탈퇴·테스트 계정)</summary>
+        <p class="dd-admin-userbox-help">휴대폰 번호로 계정을 찾아 삭제합니다. 회원이 남긴 신청 기록은 그대로 두고 계정 연결만 끊습니다.</p>
+        <div class="dd-admin-userbox-row">
+          <input type="tel" id="ddUserPhone" inputmode="tel" placeholder="010-0000-0000" maxlength="20">
+          <button type="button" class="dd-btn dd-btn-ghost dd-btn-xs" id="ddUserDelete">계정 삭제</button>
+        </div>
+      </details>
 
     </div>
   </section>

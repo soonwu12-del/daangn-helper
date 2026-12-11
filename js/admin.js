@@ -441,6 +441,27 @@
     if (card) openDetail(card.getAttribute('data-id'));
   });
 
+  el('ddUserDelete').addEventListener('click', async function () {
+    var phone = String(el('ddUserPhone').value || '').replace(/[^0-9]/g, '');
+    if (phone.length < 10) {
+      toast('휴대폰 번호를 정확히 입력해 주세요.');
+      return;
+    }
+    if (!window.confirm('이 번호의 회원 계정을 삭제할까요? 신청 기록은 남고 계정 연결만 끊깁니다.')) return;
+    try {
+      var data = await api('', { method: 'POST', body: { action: 'user_delete', phone: phone } });
+      if (data.deleted) {
+        el('ddUserPhone').value = '';
+        toast('계정을 삭제했습니다. 연결된 신청 ' + (data.orders_unlinked || 0) + '건은 기록으로 남습니다.', true);
+        loadRows(true);
+      } else {
+        toast('해당 번호의 계정을 찾지 못했습니다.');
+      }
+    } catch (err) {
+      toast('계정을 삭제하지 못했습니다.');
+    }
+  });
+
   /* 시작 */
   if (token()) {
     enterApp();
