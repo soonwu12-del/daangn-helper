@@ -1447,3 +1447,15 @@
   border-color: var(--dd-orange-dark);
   color: #fff;
 }
+
+/* 신청 섹션 카톡 버튼 — 주황 채움으로 강조 */
+.dd-apply-kakao .dd-btn-kakao {
+  background: var(--dd-orange);
+  border-color: var(--dd-orange);
+  color: #fff;
+}
+.dd-apply-kakao .dd-btn-kakao:hover {
+  background: var(--dd-orange-dark);
+  border-color: var(--dd-orange-dark);
+  color: #fff;
+}
