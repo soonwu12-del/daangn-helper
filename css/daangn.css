@@ -1433,3 +1433,17 @@
 .dd-foot-mark { display: inline-flex; width: 26px; height: 26px; flex: none; }
 .dd-foot-mark svg { width: 100%; height: 100%; display: block; }
 .dd-page.dd-doc-page .dd-foot { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+
+/* 접수 완료 화면 — 카드 위 버튼 대비 보강 */
+.dd-done-actions .dd-btn-outline { border-color: var(--dd-orange); }
+.dd-done-actions .dd-btn-kakao {
+  background: var(--dd-orange);
+  border-color: var(--dd-orange);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(255, 111, 15, 0.24);
+}
+.dd-done-actions .dd-btn-kakao:hover {
+  background: var(--dd-orange-dark);
+  border-color: var(--dd-orange-dark);
+  color: #fff;
+}
