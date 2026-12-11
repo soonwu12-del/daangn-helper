@@ -2203,7 +2203,7 @@
 }
 .dd-admin-userbox-row input:focus { border-color: var(--dd-orange); }
 
-/* ── 정식 오픈 안내 (2026-12-14) ───────────────────── */
+/* ── 리뉴얼 업데이트 안내 (2026-12-14) ───────────────── */
 .dd-openbar {
   background: linear-gradient(90deg, #fff1e6 0%, var(--dd-cream) 100%);
   border-bottom: 1px solid var(--dd-orange-line);
@@ -2376,7 +2376,7 @@
   .dd-openbar-in { padding-top: 10px; padding-bottom: 10px; font-size: 12.5px; gap: 7px 10px; }
   .dd-openbar p { flex: 1 1 100%; }
   .dd-openbar-link { margin-left: 0; }
-  .dd-openbadge { font-size: 11.5px; padding: 6px 12px; }
+  .dd-openbadge { font-size: 11.5px; padding: 6px 12px; max-width: 100%; white-space: normal; line-height: 1.45; }
   .dd-hero-open { font-size: 12px; }
   .dd-open-note { padding: 16px 18px; gap: 12px; }
   .dd-open-note-date {
