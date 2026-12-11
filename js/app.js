@@ -264,10 +264,14 @@
     var controller = new AbortController();
     var timer = window.setTimeout(function () { controller.abort(); }, 15000);
     var result = null;
+    var headers = { 'Content-Type': 'application/json' };
+    try {
+      if (window.DDAuth && window.DDAuth.token()) headers.Authorization = 'Bearer ' + window.DDAuth.token();
+    } catch (e) {}
     try {
       var res = await fetch(API, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: headers,
         body: JSON.stringify(payload),
         mode: 'cors',
         credentials: 'omit',
@@ -333,4 +337,50 @@
   };
   var againBtn = document.getElementById('ddAgain');
   if (againBtn) againBtn.addEventListener('click', again);
+
+  /* ── 회원 로그인 상태 — 신청서 자동 채움 ───────────────── */
+  var A = window.DDAuth;
+  if (form && A) {
+    var memNote = $('ddMemNote');
+    var guestNote = $('ddGuestNote');
+
+    var applyUser = function (user) {
+      if (!user) return;
+      var nameEl = form.elements.namedItem('name');
+      var phoneEl = form.elements.namedItem('phone');
+      var addrEl = form.elements.namedItem('address');
+      if (nameEl) { nameEl.value = user.name || ''; nameEl.readOnly = true; }
+      if (phoneEl) { phoneEl.value = user.phone_pretty || ''; phoneEl.readOnly = true; }
+      if (addrEl && !addrEl.value) addrEl.value = user.default_address || '';
+      if (memNote) memNote.hidden = false;
+      if (guestNote) guestNote.hidden = true;
+      document.querySelectorAll('[data-dd-member-name]').forEach(function (el) {
+        el.textContent = user.name || '회원';
+      });
+    };
+
+    var resetFields = function () {
+      var nameEl = form.elements.namedItem('name');
+      var phoneEl = form.elements.namedItem('phone');
+      if (nameEl) { nameEl.readOnly = false; nameEl.value = ''; }
+      if (phoneEl) { phoneEl.readOnly = false; phoneEl.value = ''; }
+      if (memNote) memNote.hidden = true;
+      if (guestNote) guestNote.hidden = false;
+    };
+
+    var cached = A.user();
+    if (A.token() && cached) {
+      applyUser(cached);
+      A.me().then(function (user) {
+        if (user) applyUser(user); else resetFields();
+      }).catch(function () {});
+    } else {
+      resetFields();
+    }
+
+    document.addEventListener('dd-auth-change', function () {
+      var user = A.user();
+      if (A.token() && user) applyUser(user); else resetFields();
+    });
+  }
 })();

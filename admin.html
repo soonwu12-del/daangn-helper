@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>당근도움방 관리자</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ff6f0f">
+  <link rel="icon" href="images/daangn-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/daangn.css?v=5">
+</head>
+<body class="dd-page dd-admin-page">
+
+<header class="dd-head dd-admin-head">
+  <div class="dd-wrap dd-head-in">
+    <a class="dd-brand" href="index.html" aria-label="당근도움방 홈">
+      <span class="dd-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6F0F"/><path d="M16 11.6c-1.4-2.1-3.6-3.2-5.2-3.3.2 1.8 1.7 3.5 3.8 4.3z" fill="#fff"/><path d="M16 11.6c1.4-2.1 3.6-3.2 5.2-3.3-.2 1.8-1.7 3.5-3.8 4.3z" fill="#fff"/><path d="M12.3 13.4c0-1 .8-1.8 1.8-1.8h3.8c1 0 1.8.8 1.8 1.8 0 2.4-1.3 7-3.6 12.6-.4.9-1.6.9-2 0-2.3-5.6-3.8-10.2-3.8-12.6z" fill="#fff"/></svg>
+      </span>
+      <span class="dd-brand-txt">당근도움방<em>관리자</em></span>
+    </a>
+    <div class="dd-head-actions" id="ddAdminHeadActions" hidden>
+      <span class="dd-admin-who" id="ddAdminWho"></span>
+      <button type="button" class="dd-btn dd-btn-ghost dd-btn-xs" id="ddAdminLogout">로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<main class="dd-admin-main">
+
+  <!-- 로그인 -->
+  <section class="dd-admin-login" id="ddAdminLogin">
+    <div class="dd-wrap dd-admin-login-wrap">
+      <div class="dd-auth-card">
+        <div class="dd-auth-head">
+          <p class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>당근도움방</p>
+          <h1 class="dd-auth-title">관리자 로그인</h1>
+          <p class="dd-auth-sub">신청 확인 · 견적·입금 계좌 · 택배사·운송장 번호를 입력하고 고객 화면에 바로 반영합니다.</p>
+        </div>
+        <p class="dd-auth-alert" id="ddAdminLoginAlert" role="alert" hidden></p>
+        <form class="dd-auth-form" id="ddAdminLoginForm" novalidate>
+          <div class="dd-field">
+            <label for="ddAdminId">아이디 또는 이메일</label>
+            <input type="text" id="ddAdminId" name="id" autocomplete="username" maxlength="80" placeholder="관리자 아이디">
+          </div>
+          <div class="dd-field">
+            <label for="ddAdminPw">비밀번호</label>
+            <input type="password" id="ddAdminPw" name="password" autocomplete="current-password" maxlength="100" placeholder="비밀번호">
+          </div>
+          <button type="submit" class="dd-btn dd-btn-primary dd-btn-lg dd-btn-block">로그인</button>
+        </form>
+        <p class="dd-admin-hint">관리자 계정으로만 열 수 있습니다. 12시간이 지나면 다시 로그인해야 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 대시보드 -->
+  <section class="dd-admin-app" id="ddAdminApp" hidden>
+    <div class="dd-wrap dd-admin-wrap">
+
+      <div class="dd-admin-toolbar">
+        <div class="dd-admin-tabs" id="ddAdminTabs">
+          <button type="button" class="dd-admin-tab is-on" data-status="">전체 <b>0</b></button>
+          <button type="button" class="dd-admin-tab" data-status="received">접수 <b>0</b></button>
+          <button type="button" class="dd-admin-tab" data-status="checking">확인중 <b>0</b></button>
+          <button type="button" class="dd-admin-tab" data-status="awaiting_payment">입금대기 <b>0</b></button>
+          <button type="button" class="dd-admin-tab" data-status="purchased">구매완료 <b>0</b></button>
+          <button type="button" class="dd-admin-tab" data-status="shipped">발송완료 <b>0</b></button>
+          <button type="button" class="dd-admin-tab" data-status="cancelled">취소 <b>0</b></button>
+        </div>
+        <div class="dd-admin-tools">
+          <input type="search" id="ddAdminQ" placeholder="접수번호 · 이름 · 연락처 · 주소">
+          <button type="button" class="dd-btn dd-btn-ghost dd-btn-xs" id="ddAdminRefresh">새로고침</button>
+          <button type="button" class="dd-btn dd-btn-ghost dd-btn-xs" id="ddAdminCsv">CSV</button>
+        </div>
+      </div>
+
+      <p class="dd-admin-alert" id="ddAdminAlert" role="alert" hidden></p>
+
+      <div class="dd-admin-board">
+        <section class="dd-admin-pane dd-admin-list" aria-label="신청 목록">
+          <div class="dd-admin-cards" id="ddAdminList">
+            <p class="dd-admin-loading">불러오는 중…</p>
+          </div>
+        </section>
+
+        <section class="dd-admin-pane dd-admin-detail" id="ddAdminDetail" aria-live="polite">
+          <div class="dd-admin-empty">
+            <p class="dd-admin-empty-ico" aria-hidden="true">🥕</p>
+            <p>왼쪽에서 신청을 고르면<br>견적·입금 안내·운송장 입력 화면이 열립니다.</p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="js/admin.js?v=1" defer></script>
+</body>
+</html>

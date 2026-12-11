@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 · 회원가입 | 당근도움방</title>
+  <meta name="description" content="당근도움방 회원 로그인·회원가입. 로그인하면 신청 내역과 견적·입금 계좌·운송장 번호를 사이트에서 바로 확인할 수 있습니다.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#ff6f0f">
+  <link rel="canonical" href="https://soonwu12-del.github.io/daangn-helper/login.html">
+  <link rel="icon" href="images/daangn-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/daangn.css?v=5">
+</head>
+<body class="dd-page dd-auth-page">
+
+<header class="dd-head">
+  <div class="dd-wrap dd-head-in">
+    <a class="dd-brand" href="index.html" aria-label="당근도움방 홈">
+      <span class="dd-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6F0F"/><path d="M16 11.6c-1.4-2.1-3.6-3.2-5.2-3.3.2 1.8 1.7 3.5 3.8 4.3z" fill="#fff"/><path d="M16 11.6c1.4-2.1 3.6-3.2 5.2-3.3-.2 1.8-1.7 3.5-3.8 4.3z" fill="#fff"/><path d="M12.3 13.4c0-1 .8-1.8 1.8-1.8h3.8c1 0 1.8.8 1.8 1.8 0 2.4-1.3 7-3.6 12.6-.4.9-1.6.9-2 0-2.3-5.6-3.8-10.2-3.8-12.6z" fill="#fff"/></svg>
+      </span>
+      <span class="dd-brand-txt">당근도움방<em>전국 상품 대리구매</em></span>
+    </a>
+    <div class="dd-head-actions">
+      <a class="dd-btn dd-btn-outline dd-btn-xs" href="mypage.html" data-dd-member hidden>내 진행조회</a>
+      <a class="dd-btn dd-btn-primary dd-btn-xs" href="index.html#apply">신청하기</a>
+    </div>
+  </div>
+</header>
+
+<main class="dd-auth-main">
+  <div class="dd-wrap dd-auth-wrap">
+    <section class="dd-auth-card">
+      <div class="dd-auth-head">
+        <p class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>당근도움방 회원</p>
+        <h1 class="dd-auth-title" id="ddAuthTitle">로그인</h1>
+        <p class="dd-auth-sub" id="ddAuthSub">신청 내역·견적·운송장 번호를 사이트에서 바로 확인하세요.</p>
+      </div>
+
+      <div class="dd-auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
+        <button type="button" class="dd-auth-tab is-on" data-tab="login" role="tab" aria-selected="true">로그인</button>
+        <button type="button" class="dd-auth-tab" data-tab="join" role="tab" aria-selected="false">회원가입</button>
+      </div>
+
+      <p class="dd-auth-alert" id="ddAuthAlert" role="alert" hidden></p>
+
+      <form class="dd-auth-form" id="ddLoginForm" novalidate>
+        <div class="dd-field">
+          <label for="ddLoginPhone">휴대폰 번호</label>
+          <input type="tel" id="ddLoginPhone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-1234-5678">
+          <p class="dd-field-err" data-err="phone" hidden></p>
+        </div>
+        <div class="dd-field">
+          <label for="ddLoginPw">비밀번호</label>
+          <input type="password" id="ddLoginPw" name="password" autocomplete="current-password" maxlength="72" placeholder="비밀번호">
+          <p class="dd-field-err" data-err="password" hidden></p>
+        </div>
+        <button type="submit" class="dd-btn dd-btn-primary dd-btn-lg dd-btn-block">로그인</button>
+        <p class="dd-auth-foot">아직 회원이 아니신가요? <button type="button" class="dd-auth-link" data-tab-jump="join">회원가입</button></p>
+      </form>
+
+      <form class="dd-auth-form" id="ddJoinForm" novalidate hidden>
+        <div class="dd-field">
+          <label for="ddJoinName">성함 <span class="dd-req">필수</span></label>
+          <input type="text" id="ddJoinName" name="name" autocomplete="name" maxlength="30" placeholder="홍길동">
+          <p class="dd-field-err" data-err="name" hidden></p>
+        </div>
+        <div class="dd-field">
+          <label for="ddJoinPhone">휴대폰 번호 <span class="dd-req">필수</span></label>
+          <input type="tel" id="ddJoinPhone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-1234-5678">
+          <p class="dd-field-help">로그인 아이디로 쓰입니다. 신청서의 연락처와 같게 입력해 주세요.</p>
+          <p class="dd-field-err" data-err="phone" hidden></p>
+        </div>
+        <div class="dd-field-row">
+          <div class="dd-field">
+            <label for="ddJoinPw">비밀번호 <span class="dd-req">필수</span></label>
+            <input type="password" id="ddJoinPw" name="password" autocomplete="new-password" maxlength="72" placeholder="8자 이상">
+            <p class="dd-field-err" data-err="password" hidden></p>
+          </div>
+          <div class="dd-field">
+            <label for="ddJoinPw2">비밀번호 확인 <span class="dd-req">필수</span></label>
+            <input type="password" id="ddJoinPw2" name="password2" autocomplete="new-password" maxlength="72" placeholder="다시 한 번">
+            <p class="dd-field-err" data-err="password2" hidden></p>
+          </div>
+        </div>
+        <div class="dd-field">
+          <label for="ddJoinAddr">기본 주소 <span class="dd-opt">선택</span></label>
+          <input type="text" id="ddJoinAddr" name="address" autocomplete="street-address" maxlength="200" placeholder="도로명 주소 + 상세 주소">
+          <p class="dd-field-help">신청서를 쓸 때 주소가 자동으로 채워집니다. 나중에 바꿀 수 있습니다.</p>
+          <p class="dd-field-err" data-err="address" hidden></p>
+        </div>
+        <label class="dd-agree">
+          <input type="checkbox" name="agree" value="1">
+          <span><a href="policy.html#privacy" target="_blank" rel="noopener">개인정보 수집·이용</a> 및 <a href="policy.html#terms" target="_blank" rel="noopener">이용약관</a>에 동의합니다. <em>(필수)</em></span>
+        </label>
+        <p class="dd-field-err" data-err="agree" hidden></p>
+        <button type="submit" class="dd-btn dd-btn-primary dd-btn-lg dd-btn-block">회원가입</button>
+        <p class="dd-auth-foot">이미 회원이신가요? <button type="button" class="dd-auth-link" data-tab-jump="login">로그인</button></p>
+      </form>
+
+      <div class="dd-auth-note">
+        <p><b>회원 혜택</b> 신청 내역 · 단계별 진행 상황 · 확정 견적과 입금 계좌 · 운송장 번호를 한 화면에서 확인합니다.</p>
+        <p>로그인하지 않아도 신청은 그대로 가능합니다. 카카오톡 채널로 견적·운송장을 안내받으실 수 있습니다.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="dd-foot">
+  <div class="dd-wrap dd-foot-in">
+    <nav class="dd-foot-links" aria-label="정책 및 채널">
+      <a href="index.html">서비스 안내</a>
+      <a href="policy.html#terms">이용약관</a>
+      <a href="policy.html#privacy">개인정보 처리방침</a>
+      <a href="policy.html#refund">환불·취소 규정</a>
+    </nav>
+    <p class="dd-foot-meta">당근도움방 <span>|</span> 전국 당근마켓 상품 대리구매 안내 및 접수</p>
+    <p class="dd-foot-copy">© 당근도움방 All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/auth.js?v=1" defer></script>
+<script src="js/login.js?v=1" defer></script>
+</body>
+</html>
